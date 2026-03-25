@@ -5,7 +5,7 @@
 
 This repository provides a **ROS 1 Noetic** extension for [PerturbationDrive](https://github.com/RayLights/perturbation-drive), designed specifically to apply real-time perturbations to autonomous vehicles and robotic systems. 
 
-While the core `PerturbationDrive` library provides a powerful framework for evaluating autonomous driving models against various corruptions (such as weather changes and sensor noise), this project acts as the bridge to deploy those perturbations directly within a ROS 1 ecosystem. 
+While the core `PerturbationDrive` library provides a framework for evaluating autonomous driving models against various corruptions (such as weather changes and sensor noise), this project acts as the bridge to deploy those perturbations directly within a ROS 1 ecosystem. 
 
 By wrapping the core library into ROS nodes, this extension allows you to easily inject disturbances into your vehicle's sensory inputs or control loops. This is essential for evaluating the robustness, safety, and fault-tolerance of your autonomous driving stack.
 
