@@ -21,51 +21,40 @@ class LidarPerturberNode:
         #           USER CONFIGURATION
         # ==========================================
         PERTURBATION_NAMES = [
-            # --- 0: Custom / Ghost Injection ---
-            "lidar_inject_ghost_points",   # 0
+            # --- (A) Weather & Environment ---
+            "simulate_snow", "simulate_snow_sweep", "snow_sim", "fast_snow",
+            "rain_sim", "fast_rain",
+            "simulate_fog", "fog_sim", "fast_fog",
+            "scene_glare_noise",
 
-            # --- 1-4: MultiCorrupt Framework ---
-            "pts_motion",                  # 1
-            "transform_points",            # 2
-            "reduce_LiDAR_beamsV2",        # 3
-            "pointsreducing",              # 4
+            # --- (B) Sensor & FOV Artifacts ---
+            "density_dec_global", "pointsreducing",
+            "reduce_LiDAR_beamsV2",
+            "cutout_local",
+            "lidar_crosstalk_noise", "lidar_inject_ghost_points",
+            "fov_filter",
 
-            # --- 5-12: Global Sensor Noise & Dropout ---
-            "scene_glare_noise",           # 5
-            "lidar_crosstalk_noise",       # 6
-            "density_dec_global",          # 7
-            "cutout_local",                # 8
-            "gaussian_noise_lidar",        # 9
-            "uniform_noise",               # 10
-            "impulse_noise_lidar",         # 11
-            "fov_filter",                  # 12
+            # --- (C) Global Noise ---
+            "gaussian_noise_lidar",
+            "uniform_noise",
+            "impulse_noise_lidar",
 
-            # --- 13-14: Motion & Alignment Corruption ---
-            "spatial_alignment_noise",     # 13
+            # --- (D) Local Corruptions (BBox required) ---
+            "density_dec_bbox",
+            "cutout_bbox",
+            "gaussian_noise_bbox",
+            "uniform_noise_bbox",
+            "impulse_noise_bbox",
 
-            # --- 15-17: Fast Real-Time Weather Approximations ---
-            "fast_rain",                   # 14
-            "fast_fog",                    # 15
-            "fast_snow",                   # 16
+            # --- (E) Affine Transformations (BBox required) ---
+            "shear_bbox",
+            "scale_bbox",
+            "rotation_bbox",
 
-            # --- 18-26: Local Bounding Box (Object-Level) Corruptions ---
-            "moving_noise_bbox",           # 17
-            "density_dec_bbox",            # 18
-            "cutout_bbox",                 # 19
-            "gaussian_noise_bbox",         # 20
-            "uniform_noise_bbox",          # 21
-            "impulse_noise_bbox",          # 22
-            "shear_bbox",                  # 23
-            "scale_bbox",                  # 24
-            "rotation_bbox",               # 25
-
-            # --- 27-32: High-Fidelity Weather Simulations ---
-            "simulate_snow_sweep",         # 26 (Uses RANSAC, no split topics needed)
-            "simulate_snow",               # 27 
-            "simulate_fog",                # 28
-            "rain_sim",                    # 29
-            "snow_sim",                    # 30
-            "fog_sim",                     # 31
+            # --- (F) Motion & Alignment ---
+            "pts_motion",
+            "moving_noise_bbox",
+            "spatial_alignment_noise", "transform_points"
         ]
         
             
