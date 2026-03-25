@@ -9,13 +9,13 @@ While the core `PerturbationDrive` library provides a framework for evaluating a
 
 By wrapping the core library into ROS nodes, this extension allows you to easily inject disturbances into your vehicle's sensory inputs or control loops. This is essential for evaluating the robustness, safety, and fault-tolerance of your autonomous driving stack.
 
-### ✨ Key Features
+### Key Features
 * **ROS 1 Native:** Fully integrated with ROS Noetic, utilizing standard topics and `ros_numpy` for seamless data conversion and message handling.
 * **Real-Time Vehicle Perturbations:** Apply dynamic visual and physical perturbations directly to the vehicle's sensor streams (e.g., cameras, LiDAR sensors) on the fly.
 * **Robustness Testing:** Systematically evaluate how well your driving algorithms handle edge cases, adverse weather, and sensor degradation.
 * **Clean Architecture:** Uses the core `PerturbationDrive` repository as a Git submodule, ensuring your project stays up-to-date with upstream changes without cluttering your own codebase.
 
-## 🛠️ Installation & Setup
+## Installation & Setup
 
 ### Prerequisites
 
@@ -81,7 +81,7 @@ pip install -e .
 cd ..
 ```
 
-### ⚠️ Important ROS Note
+### Important ROS Note
 
 Whenever you run scripts in this environment, make sure you have sourced your ROS Noetic workspace **before** activating your Micromamba environment:
 
@@ -90,7 +90,7 @@ source /opt/ros/noetic/setup.bash
 micromamba activate ros_env
 ```
 
-## 🚀 Usage
+## Usage
 
 Before running any nodes, ensure you have your ROS environment sourced, your Catkin workspace built, and your Python environment activated.
 
