@@ -56,13 +56,13 @@ micromamba activate ros_env
 
 ### 3. Install Dependencies
 
-With your environment activated, install the required Python packages for the image pipelines:
+With your environment activated, install the required Python packages:
 
 ```bash
-pip install -r image_requirements.txt
+pip install -r requirements.txt
 ```
 
-*(Optional)* If you require running **PointPillars** (LiDAR), we recommend creating a separate environment to avoid dependency conflicts:
+*(Optional)* If you require running **PointPillars** ( LiDAR SUT), we recommend creating a separate environment to avoid dependency conflicts:
 
 ```bash
 micromamba create -n lidar_env python=3.8.10
