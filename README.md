@@ -1,5 +1,4 @@
 # PertOV - Perturbations On-Vehicle 
-[![arXiv](https://img.shields.io/badge/arXiv-2501.12269-00ff00.svg)](https://arxiv.org/abs/2501.12269)
 
 ## About This Project
 
