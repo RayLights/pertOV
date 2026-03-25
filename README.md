@@ -1,7 +1,7 @@
-# 🚗 PerturbationDrive ROS 1 Extension
+# PertOV - Perturbations On-Vehicle 
 [![arXiv](https://img.shields.io/badge/arXiv-2501.12269-00ff00.svg)](https://arxiv.org/abs/2501.12269)
 
-## 📖 About This Project
+## About This Project
 
 This repository provides a **ROS 1 Noetic** extension for [PerturbationDrive](https://github.com/RayLights/perturbation-drive), designed specifically to apply real-time perturbations to autonomous vehicles and robotic systems. 
 
