@@ -23,11 +23,12 @@ Because this project relies on ROS 1, it must be run on a Linux machine.
 * **OS:** Ubuntu 20.04
 * **ROS:** [ROS 1 Noetic](http://wiki.ros.org/noetic/Installation/Ubuntu)
 * **Environment Manager:** [Micromamba](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html)
-* **System Packages:** You will need the ROS numpy bindings. Install them via `apt`:
+* **System Packages:** You will need the ROS bindings. Install them via `apt`:
 
   ```bash
   sudo apt update
   sudo apt install ros-noetic-ros-numpy
+  sudo apt install ros-noetic-jsk-recognition-msgs
   ```
 *Alternatively, clone the [ros_numpy](https://github.com/eric-wieser/ros_numpy) repo and place it next to the nodes.*
 

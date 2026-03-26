@@ -4,7 +4,8 @@ import numpy as np
 import traceback
 from sensor_msgs.msg import PointCloud2
 from nav_msgs.msg import Odometry
-from ros_numpy_master.src.ros_numpy import registry as ros_numpy
+#from ros_numpy_master.src.ros_numpy import registry as ros_numpy
+import ros_numpy
 import tf.transformations as tr
 from jsk_recognition_msgs.msg import BoundingBoxArray
 import warnings
@@ -53,7 +54,7 @@ class LidarPerturberNode:
 
             # --- (F) Motion & Alignment ---
             "pts_motion",
-            "moving_noise_bbox",
+            "moving_noise_bbox", #(BBox required)
             "spatial_alignment_noise", "transform_points"
         ]
         
