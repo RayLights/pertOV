@@ -90,6 +90,24 @@ source /opt/ros/noetic/setup.bash
 micromamba activate ros_env
 ```
 
+## Data and Models Download
+
+Due to GitHub's file size limits, the datasets (rosbags, point clouds, images) and the trained System Under Test (SUT) models are hosted on Google Drive. 
+
+Inside the repository, you will find `.txt` files containing the direct Google Drive links. Please download the files from these links and extract/place them in their respective directories before running the replication scripts:
+
+**1. SUT Models (System Under Test)**
+* `SUT/DAVE2.txt` Download the DAVE2 model and place it in the `SUT/` folder.
+* `SUT/PointPillars.txt` Download the PointPillars model and place it in the `SUT/` folder.
+
+**2. Datasets**
+* `data/bag.txt` Download the ROS bag.
+* `data/bag_images.txt` Download the extracted nominal images.
+* `data/bag_pointcloud.txt` Download the extracted nominal point clouds.
+
+*Note: We rely on manual downloads rather than automated scripts (like `gdown`) to prevent Google Drive rate-limiting and quota errors during replication.*
+
+
 ## Usage
 
 Before running any nodes, ensure you have your ROS environment sourced, your Catkin workspace built, and your Python environment activated.

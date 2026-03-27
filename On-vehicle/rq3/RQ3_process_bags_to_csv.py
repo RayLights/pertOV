@@ -34,7 +34,7 @@ START_BOX_WIDTH_M  = 15.0
 START_BOX_SHIFT_FWD_M = 10.0
 
 # --- Debug plotting ---
-PLOT_DEBUG = True
+PLOT_DEBUG = False
 PLOTS_DIR = Path("debug_plots")
 PLOT_PADDING_M = 80.0
 
