@@ -9,9 +9,9 @@ from perturbationdrive import ImagePerturbation
 # ==========================================
 #           USER CONFIGURATION
 # ==========================================
-MODEL_PATH = "../SUT/final.h5" 
-IMAGE_DIR = "../data/30th_extracted_frames" # Folder containing your test images
-OUTPUT_CSV = "dave2_perturbations.csv"
+MODEL_PATH = "SUT_weights/final.h5" 
+IMAGE_DIR = "data/30th_extracted_frames" # Folder containing your test images
+OUTPUT_CSV = "replication/rq1-Model-level/dave2_perturbations.csv"
 
 # Dave2 Constants
 FIXED_THROTTLE = True

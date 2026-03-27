@@ -7,13 +7,10 @@ from cv_bridge import CvBridge
 # ==========================================
 #           USER CONFIGURATION
 # ==========================================
-BAG_FILE = "../data/2025-11-07-17-17-52-003.bag"                        # Path to your .bag file
+BAG_FILE = "data/Copy of 2025-11-07-11-34-46_fixed.bag"                        # Path to your .bag file
 IMAGE_TOPIC = "/gmsl_camera/front_narrow/image_raw" # Your camera topic
-OUTPUT_DIR = "../data/30th_extracted_frames/"            # Where to save the images
+OUTPUT_DIR = "data/30th_extracted_frames/"            # Where to save the images
 
-# IMPORTANT: If your bag is 5 minutes long at 30fps, that's 9,000 images.
-# Running 275 perturbations on 9,000 images will take days.
-# Set this to save only 1 out of every N frames (e.g., 30 = 1 frame per second)
 SAVE_EVERY_N_FRAMES = 30
 # ==========================================
 
