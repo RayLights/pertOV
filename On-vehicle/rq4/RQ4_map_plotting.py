@@ -9,8 +9,8 @@ import re
 from matplotlib.lines import Line2D 
 
 # ------------------- USER SETTINGS -------------------
-INPUT_CSV = Path("FINAL_finetuned_and_nonFT_trajectories.csv")
-OUTPUT_DIR = Path("RQ4_Weather_Maps")
+INPUT_CSV = Path("On-vehicle/rq4/FINAL_finetuned_and_nonFT_trajectories.csv")
+OUTPUT_DIR = Path("replication/rq4-On-vehicle/RQ4_Weather_Maps")
 BUFFER_M = 50
 
 # --- MAP OFFSET TUNING (To align trajectories with high-res contextily tiles) ---
@@ -27,7 +27,7 @@ END_BOX_LENGTH_M = 40
 END_BOX_WIDTH_M = 15 
 END_BOX_ANGLE_DEG = -3    
 
-# --- FAIL TYPE MAPPINGS (Unknown removed as per instructions) ---
+# --- FAIL TYPE MAPPINGS  ---
 FAIL_COLORS = {
     "1": "#D32F2F", # Red       (Lane Fail)
     "2": "#7B1FA2", # Purple    (Collision)
