@@ -10,7 +10,7 @@ from rosbags.highlevel import AnyReader
 # ------------------- USER SETTINGS -------------------
 
 BAGS_DIR = Path("RQ3_perturbation_tests")
-OUTPUT_CSV = Path("perturbations_trajectories_export.csv")
+OUTPUT_CSV = Path("FINAL_perturbations_trajectories_and_nonft_nominal.csv")
 REFERENCE_PREFIX = "nominal"
 
 NOMINAL_TRIM_START_SEC = 12

@@ -7,7 +7,7 @@ from cv_bridge import CvBridge
 # ==========================================
 #           USER CONFIGURATION
 # ==========================================
-BAG_FILE = "thesis_data.bag"                        # Path to your .bag file
+BAG_FILE = "../data/2025-11-07-17-17-52-003.bag"                        # Path to your .bag file
 IMAGE_TOPIC = "/gmsl_camera/front_narrow/image_raw" # Your camera topic
 OUTPUT_DIR = "../data/30th_extracted_frames/"            # Where to save the images
 
