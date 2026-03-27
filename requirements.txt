@@ -20,4 +20,8 @@ seaborn
 shapely
 scikit-learn
 rospkg
-
+pycryptodomex
+gnupg
+contextily
+geopandas
+rosbags
