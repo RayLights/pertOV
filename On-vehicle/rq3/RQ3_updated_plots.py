@@ -12,8 +12,8 @@ from shapely.ops import unary_union
 import geopandas as gpd
 
 # ------------------- USER SETTINGS -------------------
-INPUT_CSV = Path("perturbations_trajectories_export_new_and_nonft_nominal_cleaned.csv")
-OUTPUT_DIR = Path("RQ3_plots_updated")
+INPUT_CSV = Path("On-vehicle/rq3/FINAL_perturbations_trajectories_and_nonft_nominal.csv")
+OUTPUT_DIR = Path("replication/rq3-On-vehicle/RQ3_plots")
 BUFFER_M = 50
 
 # --- Independent Box Dimensions & Rotation ---

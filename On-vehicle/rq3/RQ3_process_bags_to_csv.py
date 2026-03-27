@@ -9,8 +9,8 @@ from rosbags.highlevel import AnyReader
 
 # ------------------- USER SETTINGS -------------------
 
-BAGS_DIR = Path("RQ3_perturbation_tests")
-OUTPUT_CSV = Path("FINAL_perturbations_trajectories_and_nonft_nominal.csv")
+BAGS_DIR = Path("data/RQ3_perturbation_bags")
+OUTPUT_CSV = Path("replication/rq3-On-vehicle/FINAL_perturbations_trajectories_and_nonft_nominal.csv")
 REFERENCE_PREFIX = "nominal"
 
 NOMINAL_TRIM_START_SEC = 12
