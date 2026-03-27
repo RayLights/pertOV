@@ -1,5 +1,6 @@
 import math
 import csv
+import os
 from pathlib import Path
 
 import numpy as np
@@ -11,6 +12,7 @@ from rosbags.highlevel import AnyReader
 
 BAGS_DIR = Path("data/RQ4_finetuning_bags")
 OUTPUT_CSV = Path("replication/rq4-On-vehicle/FINAL_finetuned_and_nonFT_trajectories.csv")
+os.makedirs(os.path.dirname(OUTPUT_CSV), exist_ok=True)
 REFERENCE_PREFIX = "nominal"
 
 NOMINAL_TRIM_START_SEC = 0

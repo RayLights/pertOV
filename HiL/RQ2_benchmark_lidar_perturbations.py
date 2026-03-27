@@ -18,7 +18,8 @@ from jsk_recognition_msgs.msg import BoundingBoxArray
 
 # Ignore the scipy runtime warnings (common in RANSAC weather sims)
 warnings.filterwarnings("ignore", category=RuntimeWarning)
-
+OUTPUT_CSV = "replication/rq2-HiL/lidar_benchmarks_actual_machine.csv"
+os.makedirs(os.path.dirname(OUTPUT_CSV), exist_ok=True)
 from perturbationdrive import LidarPerturbation
 
 class LidarPerturberNode:
@@ -58,7 +59,7 @@ class LidarPerturberNode:
         # ==========================================
         #      RESUME LOGIC & CSV SETUP
         # ==========================================
-        self.csv_filename = "replication/rq2-HiL/lidar_benchmarks_actual_machine.csv"
+        self.csv_filename = OUTPUT_CSV
         self.completed_tasks = set()
 
         if os.path.exists(self.csv_filename):

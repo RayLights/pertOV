@@ -1,3 +1,4 @@
+import os
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
@@ -11,6 +12,7 @@ from matplotlib.lines import Line2D
 # ------------------- USER SETTINGS -------------------
 INPUT_CSV = Path("On-vehicle/rq4/FINAL_finetuned_and_nonFT_trajectories.csv")
 OUTPUT_DIR = Path("replication/rq4-On-vehicle/RQ4_Weather_Maps")
+os.makedirs(os.path.dirname(OUTPUT_DIR), exist_ok=True)
 BUFFER_M = 50
 
 # --- MAP OFFSET TUNING (To align trajectories with high-res contextily tiles) ---

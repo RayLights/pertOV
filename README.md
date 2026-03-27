@@ -142,3 +142,44 @@ Running the Python nodes directly alongside a standard ROS workflow:
 **Available Perturbations:**
 *(Note: Refer to the [PerturbationDrive](https://github.com/ast-fortiss-tum/perturbation-drive) documentation for the full list of supported corruptions, such as `rain`, `snow`, `frost`, `motion_blur`, `gaussian_noise`, etc.)*
 
+## How to Reproduce the Results
+
+**Important Note on Execution:** Please ensure your terminal is opened in the **root directory** of this repository before running any scripts. All relative file paths for datasets and models are configured to run from the root.
+
+### RQ1: Model-Level Evaluation
+To evaluate the isolated models (DAVE2 for images, PointPillars for LiDAR) against the perturbed datasets, run:
+
+```bash
+python Model-level/RQ1_evaluate_Dave2.py
+```
+*(Note: Ensure you have placed the downloaded PointPillars and DAVE2 models in the `SUT_weights/` directory as per the download instructions above. Also that the extracted images and pointclouds are available, either through download or by extracting from the bag).*
+
+### RQ2: Hardware-in-the-Loop (HiL) Benchmarking
+To measure the computational overhead and latency introduced by the image and LiDAR perturbation nodes on the physical hardware, run:
+
+```bash
+python HiL/RQ2_benchmark_img_perturbations.py
+python HiL/RQ2_benchmark_lidar_perturbations.py
+```
+
+### RQ3 & RQ4: On-Vehicle Testing & Trajectory Analysis
+To process the ROS bags from the full system on-vehicle tests and extract the trajectories for both the baseline and fine-tuned models under perturbation, run:
+
+```bash
+python On-vehicle/rq3/RQ3_process_bags_to_csv.py
+python On-vehicle/rq4/RQ4_process_bags_to_csv.py
+python On-vehicle/rq3/RQ3_updated_plots.py
+python On-vehicle/rq4/RQ4_map_plotting.py
+
+```
+
+###  Results & Outputs
+Running the scripts above will generate the final result CSVs under the `replication/` directory:
+
+- `replication/rq1-Model-level/dave2_perturbations.csv`
+- `replication/rq2-HiL/image_benchmarks_actual_machine.csv`
+- `replication/rq2-HiL/lidar_benchmarks_actual_machine.csv`
+- `replication/rq3-On-vehicle/FINAL_perturbations_trajectories_and_nonft_nominal.csv`
+- `replication/rq4-On-vehicle/FINAL_finetuned_and_nonFT_trajectories.csv`
+
+These CSV files contain the raw data used to generate the charts and tables presented in the paper.

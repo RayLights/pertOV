@@ -1,3 +1,5 @@
+import os
+
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
@@ -14,6 +16,7 @@ import geopandas as gpd
 # ------------------- USER SETTINGS -------------------
 INPUT_CSV = Path("On-vehicle/rq3/FINAL_perturbations_trajectories_and_nonft_nominal.csv")
 OUTPUT_DIR = Path("replication/rq3-On-vehicle/RQ3_plots")
+os.makedirs(os.path.dirname(OUTPUT_DIR), exist_ok=True)
 BUFFER_M = 50
 
 # --- Independent Box Dimensions & Rotation ---

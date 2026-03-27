@@ -86,6 +86,7 @@ def run_evaluation():
     
     # 1. Load the salvaged progress to figure out the missing 1.8%
     completed_tests = set()
+    os.makedirs(os.path.dirname(OUTPUT_CSV), exist_ok=True)
     if os.path.exists(OUTPUT_CSV):
         import pandas as pd
         df_saved = pd.read_csv(OUTPUT_CSV)
