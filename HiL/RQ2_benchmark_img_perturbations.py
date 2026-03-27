@@ -55,7 +55,7 @@ class ImageBenchmarkNode:
         # ==========================================
         #      RESUME LOGIC & CSV SETUP
         # ==========================================
-        self.csv_filename = "replication_image_benchmarks_actual_machine.csv"
+        self.csv_filename = "replication/rq2-HiL/image_benchmarks_actual_machine.csv"
         self.completed_tasks = set()
 
         if os.path.exists(self.csv_filename):

@@ -11,15 +11,15 @@ from sensor_msgs.msg import PointCloud2
 from nav_msgs.msg import Odometry
 
 # Flexible import for ros_numpy
-from ros_numpy_master.src.ros_numpy import registry as ros_numpy
-
+#from ros_numpy_master.src.ros_numpy import registry as ros_numpy
+import ros_numpy
 import tf.transformations as tr
 from jsk_recognition_msgs.msg import BoundingBoxArray
 
 # Ignore the scipy runtime warnings (common in RANSAC weather sims)
 warnings.filterwarnings("ignore", category=RuntimeWarning)
 
-from perturbationdrive.perturbationdrive import LidarPerturbation
+from perturbationdrive import LidarPerturbation
 
 class LidarPerturberNode:
     def __init__(self):
@@ -58,7 +58,7 @@ class LidarPerturberNode:
         # ==========================================
         #      RESUME LOGIC & CSV SETUP
         # ==========================================
-        self.csv_filename = "lidar_benchmarks_actual_machine.csv"
+        self.csv_filename = "replication/rq2-HiL/lidar_benchmarks_actual_machine.csv"
         self.completed_tasks = set()
 
         if os.path.exists(self.csv_filename):
