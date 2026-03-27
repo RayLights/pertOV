@@ -1,0 +1,7 @@
+*.zip
+data/30th_extracted_frames
+
+*.bag
+data/dataset_sampled
+*.h5
+*.pth
