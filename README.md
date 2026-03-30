@@ -27,7 +27,7 @@ Autonomous driving systems must remain robust under rare and adverse conditions,
 
 ## Dataset
 
-The complete dataset used in the study exceeds **600 GB**. During the review process, we provide the portions required to reproduce the model-level and HiL experiments (RQ1 and RQ2). For the on-vehicle experiments (RQ3 and RQ4), we currently provide the processed outputs, while the full raw dataset will be released after publication.
+The complete dataset used in the study exceeds **600 GB**. During the review process, we provide the portions required to reproduce the model-level and HiL experiments (RQ1 and RQ2). For the on-vehicle experiments (RQ3 and RQ4), we provide only the processed data, since the raw recordings were collected on a public street and cannot be fully shared. To ensure transparency and reproducibility, we also release the code used to process these data and generate the reported results. The full raw dataset will be released only where legally and ethically possible after publication.
 
 
 ## Installation & Setup
