@@ -152,20 +152,84 @@ Running the Python nodes directly alongside a standard ROS workflow:
 
 **Important Note on Execution:** Please ensure your terminal is opened in the **root directory** of this repository before running any scripts. All relative file paths for datasets and models are configured to run from the root.
 
-### RQ1: Model-Level Evaluation
-To evaluate the isolated models (DAVE2 for images, PointPillars for LiDAR) against the perturbed datasets, run:
+### RQ1: Model-Level Evaluation (CAMERA)
+To evaluate the isolated Dave2 model against the perturbed datasets, run:
+
+1. Extract the data from ROS bags (Optional):
 
 ```bash
-python Model-level/RQ1_evaluate_Dave2.py
+python Model-level/RQ1_CAMERA_1_extract_data_from_bag.py
 ```
-*(Note: Ensure you have placed the downloaded PointPillars and DAVE2 models in the `SUT_weights/` directory as per the download instructions above. Also that the extracted images and pointclouds are available, either through download or by extracting from the bag).*
+
+2. Execute CAMERA Dave2 perturbations and predictions:
+
+```bash
+python Model-level/RQ1_CAMERA_2_evaluate_model.py
+```
+
+3. Perform results renaming to match paper:
+
+```bash
+python Model-level/RQ1_CAMERA_3_prepare_data_for_table.py
+```
+
+*(Note: Ensure you have placed the downloaded DAVE2 model in the `SUT_weights/` directory as per the download instructions above. Also that the extracted images are available, either through download or by extracting from the bag).*
+
+### RQ1: Model-Level Evaluation (LiDAR)
+To evaluate the isolated Autoware Mini object detector against the perturbed datasets, run:
+
+1. Extract the data from ROS bags (Optional):
+
+```bash
+python Model-level/RQ1_LIDAR_1_extract_data_from_bag.py
+```
+
+2. Generate LiDAR perturbations:
+
+```bash
+python Model-level/RQ1_LIDAR_2_perturb_data.py
+```
+
+3. Execute LiDAR Dave2 predictions on nominal pointclouds:
+
+```bash
+python Model-level/RQ1_LIDAR_3_evaluate_awmini_nominal.py
+```
+
+4. Execute LiDAR Dave2 predictions on perturbed pointclouds:
+
+```bash
+python Model-level/RQ1_LIDAR_4_evaluate_awmini_on_perturbed.py
+```
+
+6. Perform results merging:
+
+```bash
+python Model-level/RQ1_LIDAR_5_extract_results_csv.py
+```
+
+6. Perform results renaming to match paper:
+
+```bash
+python Model-level/RQ1_LIDAR_6_prepare_data_for_table.py
+```
+
+*(Note: Ensure the extracted LiDAR poinclouds are available, either through download or by extracting from the bag).*
+
 
 ### RQ2: Hardware-in-the-Loop (HiL) Benchmarking
 To measure the computational overhead and latency introduced by the image and LiDAR perturbation nodes on the physical hardware, run:
 
 ```bash
-python HiL/RQ2_benchmark_img_perturbations.py
-python HiL/RQ2_benchmark_lidar_perturbations.py
+python HiL/RQ2_CAMERA_1_benchmark_perturbations.py
+python HiL/RQ2_LIDAR_1_benchmark_perturbations.py
+```
+
+And then to process the data to have the same naming as in the paper:
+
+```bash
+python HiL/RQ2_CAMERA_2_process_data_for_table.py
+python HiL/RQ2_LIDAR_2_process_data_for_table.py
 ```
 
 ### RQ3 & RQ4: On-Vehicle Testing & Trajectory Analysis

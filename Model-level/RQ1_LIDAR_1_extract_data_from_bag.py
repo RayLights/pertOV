@@ -8,8 +8,8 @@ import sensor_msgs.point_cloud2 as pc2
 # ==========================================
 #            USER CONFIGURATION
 # ==========================================
-BAG_FILE = "processed_perturbations_bag.bag"                      
-OUTPUT_DIR = "./dataset_sampled/"                   
+BAG_FILE = "data/Copy of 2025-11-07-11-34-46_fixed.bag"                      
+OUTPUT_DIR = "data/30th_extracted_frames/"                   
 
 # Topics to extract
 LIDAR_TOPIC = "/velodyne_points"

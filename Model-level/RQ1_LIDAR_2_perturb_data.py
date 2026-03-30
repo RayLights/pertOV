@@ -13,13 +13,13 @@ from perturbationdrive import LidarPerturbation
 # ==========================================
 #            USER CONFIGURATION
 # ==========================================
-VELODYNE_DIR = "dataset_sampled/velodyne_points"
-GROUND_DIR = "dataset_sampled/points_ground"
-NO_GROUND_DIR = "dataset_sampled/points_no_ground"
-ODOM_DIR = "dataset_sampled/odom"
-BBOX_DIR = "dataset_sampled/bboxes"
+VELODYNE_DIR = "data/30th_extracted_frames/velodyne_points"
+GROUND_DIR = "data/30th_extracted_frames/points_ground"
+NO_GROUND_DIR = "data/30th_extracted_frames/points_no_ground"
+ODOM_DIR = "data/30th_extracted_frames/odom"
+BBOX_DIR = "data/30th_extracted_frames/bboxes"
 
-OUTPUT_ROOT = "Clustering_lidar_perturbed"
+OUTPUT_ROOT = "replication/rq1-Model-level/LIDAR_perturbed_data"
 MAX_WORKERS = 4
 
 # Split the perturbations. DANGEROUS ones use heavy C++ physics and must be run sequentially.
