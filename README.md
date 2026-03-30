@@ -2,7 +2,7 @@
 
 ## About This Project
 
-This repository provides a **ROS 1 Noetic** extension for [PerturbationDrive](https://github.com/RayLights/perturbation-drive), designed specifically to apply real-time perturbations to autonomous vehicles and robotic systems. 
+This repository provides a **ROS 1 Noetic** extension for `PerturbationDrive`, designed specifically to apply real-time perturbations to autonomous vehicles and robotic systems. 
 
 While the core `PerturbationDrive` library provides a framework for evaluating autonomous driving models against various corruptions (such as weather changes and sensor noise), this project acts as the bridge to deploy those perturbations directly within a ROS 1 ecosystem. 
 
@@ -32,16 +32,14 @@ Because this project relies on ROS 1, it must be run on a Linux machine.
   ```
 *Alternatively, clone the [ros_numpy](https://github.com/eric-wieser/ros_numpy) repo and place it next to the nodes.*
 
-### 1. Clone the Repository
+### 1. Extract the Repository
 
-This project uses [PerturbationDrive](https://github.com/RayLights/perturbation-drive) as a Git submodule. To clone this repository and initialize the submodule at the same time, use the `--recurse-submodules` flag:
+Extract the provided .zip file for this submission and navigate into the root directory:
 
 ```bash
-git clone --recurse-submodules https://github.com/RayLights/pertOV.git
-cd pertOV
+unzip ASE2026-F55D.zip
+cd ASE2026-F55D
 ```
-
-*(If you already cloned it normally without the flag, you can fetch the submodule by running: `git submodule update --init --recursive`)*
 
 ### 2. Create the Virtual Environment
 
@@ -140,7 +138,7 @@ Running the Python nodes directly alongside a standard ROS workflow:
    ```
 
 **Available Perturbations:**
-*(Note: Refer to the [PerturbationDrive](https://github.com/ast-fortiss-tum/perturbation-drive) documentation for the full list of supported corruptions, such as `rain`, `snow`, `frost`, `motion_blur`, `gaussian_noise`, etc.)*
+*(Note: Refer to the PerturbationDrive documentation for the full list of supported corruptions, such as `rain`, `snow`, `frost`, `motion_blur`, `gaussian_noise`, etc.)*
 
 ## How to Reproduce the Results
 
