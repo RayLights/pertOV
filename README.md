@@ -68,7 +68,7 @@ With your environment activated, install the required Python packages:
 pip install -r requirements.txt
 ```
 
-*(Optional)* If you require running **PointPillars** ( LiDAR SUT), we recommend creating a separate environment to avoid dependency conflicts:
+*(Optional)* If you require running **PointPillars** (An extra LiDAR SUT), we recommend creating a separate environment to avoid dependency conflicts:
 
 ```bash
 micromamba create -n lidar_env python=3.8.10
