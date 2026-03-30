@@ -1,12 +1,20 @@
-# PertOV - Perturbations On-Vehicle 
+# PertOV: Replication Package of *Real-World Perturbation Testing of Autonomous Driving Systems*
 
-## About This Project
+## About This Repository
 
-This repository provides a **ROS 1 Noetic** extension for [PerturbationDrive](https://github.com/RayLights/perturbation-drive), designed specifically to apply real-time perturbations to autonomous vehicles and robotic systems. 
+This repository contains the **replication package** for the paper *Real-World Perturbation Testing of Autonomous Driving Systems*. It provides the ROS 1 Noetic integration needed to deploy perturbation-based testing in a real autonomous driving stack, reproducing the paper’s on-vehicle and ROS-based experimentation workflow.
 
-While the core `PerturbationDrive` library provides a framework for evaluating autonomous driving models against various corruptions (such as weather changes and sensor noise), this project acts as the bridge to deploy those perturbations directly within a ROS 1 ecosystem. 
+Built on top of `PerturbationDrive`, this project extends the original image-based framework with **ROS-native execution**, **real-time sensor perturbation injection**, and support for **on-vehicle robustness testing**. In particular, it enables perturbations to be applied directly to live or replayed camera and LiDAR streams inside a ROS 1 ecosystem, without requiring changes to the autonomous driving system under test.
 
-By wrapping the core library into ROS nodes, this extension allows you to easily inject disturbances into your vehicle's sensory inputs or control loops. This is essential for evaluating the robustness, safety, and fault-tolerance of your autonomous driving stack.
+The package was developed to support replication of the paper’s experimental pipeline across three complementary testing modalities:
+
+- **Model-level testing**, where perturbations are applied offline to recorded sensor data
+- **Hardware-in-the-loop (HiL) testing**, where ROS messages are replayed through the onboard compute stack
+- **Vehicle-in-the-loop (ViL) testing**, where perturbations are injected online during real-world closed-loop driving on a physical vehicle 
+
+## Purpose
+
+Modern autonomous driving systems must remain robust under adverse and rare conditions, but such scenarios are difficult to capture systematically in real-world datasets. This replication package enables controlled perturbation-based robustness evaluation by bringing the perturbation pipeline into ROS, allowing researchers to reproduce and extend the paper’s real-world testing setup for camera- and LiDAR-based systems.
 
 ### Key Features
 * **ROS 1 Native:** Fully integrated with ROS Noetic, utilizing standard topics and `ros_numpy` for seamless data conversion and message handling.
