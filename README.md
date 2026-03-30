@@ -237,7 +237,7 @@ python HiL/RQ2_LIDAR_2_process_data_for_table.py
 To replicate these experiments it is required to execute the perturbations on a ROS enabled vehicle and record the data using rosbag record.
 Please refer to the Vehicle-code folder for further details.
 
-The complete set of experiments data is available for download at the link: 
+The complete set of experiments data is available for download in the data folder.
 
 1. To process the ROS bags from the full system on-vehicle tests and extract the trajectories run:
 
@@ -289,6 +289,8 @@ python On-vehicle/rq3/RQ3_qualitative_results.py
 ```
 
 ### RQ4 Fine-tuning
+
+The complete set of experiments data is available for download in the data folder.
 
 1. To process the BAGs data please run:
 
