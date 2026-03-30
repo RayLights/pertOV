@@ -1,4 +1,4 @@
-# Installation steps
+# Installation steps (TO BE DONE ON A COMPUTER WHICH HAS ACCESS TO A VEHICLE ROSCORE)
 
 ### 1. Download the package
 
@@ -98,6 +98,18 @@ $HOME/ROS1_container_data
 ```bash
 roscore
 ```
+
+### OPTIONAL:
+If the roscore is on a remote machine please update docker launch script with:
+```bash
+  -e ROS_MASTER_URI=http://xxx:11311 \
+  -e ROS_IP=yyy \
+```
+
+where xxx is the roscore ip
+
+and yyy is your machine ip
+
 
 ### 2. Start a second container with the required nodes
 
