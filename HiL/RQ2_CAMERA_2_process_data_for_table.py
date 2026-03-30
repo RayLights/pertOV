@@ -1,7 +1,7 @@
 import pandas as pd
 
-INPUT_CSV = "replication/rq2-HiL/image_benchmarks_actual_machine.csv"
-OUTPUT_CSV = "replication/rq2-HiL/CAMERA_benchmark_paper_names.csv"
+INPUT_CSV = "replication/rq2-HiL/generated_data/image_benchmarks_actual_machine.csv"
+OUTPUT_CSV = "replication/rq2-HiL/generated_data/CAMERA_benchmark_paper_names.csv"
 
 slug_map = {
     # A: Noise

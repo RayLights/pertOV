@@ -18,7 +18,7 @@ from jsk_recognition_msgs.msg import BoundingBoxArray
 
 # Ignore the scipy runtime warnings (common in RANSAC weather sims)
 warnings.filterwarnings("ignore", category=RuntimeWarning)
-OUTPUT_CSV = "replication/rq2-HiL/lidar_benchmarks_actual_machine.csv"
+OUTPUT_CSV = "replication/rq2-HiL/generated_data/lidar_benchmarks_actual_machine.csv"
 os.makedirs(os.path.dirname(OUTPUT_CSV), exist_ok=True)
 from perturbationdrive import LidarPerturbation
 

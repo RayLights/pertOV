@@ -232,25 +232,86 @@ python HiL/RQ2_CAMERA_2_process_data_for_table.py
 python HiL/RQ2_LIDAR_2_process_data_for_table.py
 ```
 
-### RQ3 & RQ4: On-Vehicle Testing & Trajectory Analysis
-To process the ROS bags from the full system on-vehicle tests and extract the trajectories for both the baseline and fine-tuned models under perturbation, run:
+### RQ3 On-Vehicle Testing & Trajectory Analysis
+
+To replicate these experiments it is required to execute the perturbations on a ROS enabled vehicle and record the data using rosbag record.
+Please refer to the Vehicle-code folder for further details.
+
+The complete set of experiments data is available for download at the link: 
+
+1. To process the ROS bags from the full system on-vehicle tests and extract the trajectories run:
+
+Camera:
 
 ```bash
-python On-vehicle/rq3/RQ3_process_bags_to_csv.py
-python On-vehicle/rq4/RQ4_process_bags_to_csv.py
-python On-vehicle/rq3/RQ3_updated_plots.py
-python On-vehicle/rq4/RQ4_map_plotting.py
+python On-vehicle/rq3/RQ3_CAMERA_1_extract_data_from_bag.py
+```
 
+LiDAR:
+
+```bash
+python On-vehicle/rq3/RQ3_LIDAR_1_extract_data_from_bag.py
+```
+
+2. To process and rename the behaviour data to follow the paper's perturbation names run:
+
+Camera:
+
+```bash
+python On-vehicle/rq3/RQ3_CAMERA_2_prepare_data_for_table.py
+```
+
+LiDAR:
+
+```bash
+python On-vehicle/rq3/RQ3_LIDAR_2_prepare_data_for_table.py
+```
+
+3. To process and rename the failure data to follow the paper's perturbation names run:
+
+Camera:
+
+```bash
+python On-vehicle/rq3/RQ3_CAMERA_3_prepare_failures_for_table.py
+```
+
+LiDAR:
+
+```bash
+python On-vehicle/rq3/RQ3_LIDAR_3_prepare_failures_for_table.py
+```
+
+### RQ3 Qualitative-analysis
+
+To obtain the data used in the Qualitative analysis section please run:
+```bash
+python On-vehicle/rq3/RQ3_qualitative_results.py
+```
+
+### RQ4 Fine-tuning
+
+1. To process the BAGs data please run:
+
+```bash
+python On-vehicle/rq4/RQ4_finetuning_1_extract_data_from_bag.py
+```
+
+2. To obtain all results and the analysis used in the paper for Fine-tuning experiments please run:
+
+```bash
+python On-vehicle/rq4/RQ4_finetuning_2_generate_table.py
 ```
 
 ###  Results & Outputs
 Running the scripts above will generate the final result CSVs under the `replication/` directory:
 
-- `replication/rq1-Model-level/CAMERA_results_paper_names.csv`
-- `replication/rq1-Model-level/LIDAR_results_paper_names.csv`
-- `replication/rq2-HiL/CAMERA_benchmark_paper_names.csv`
-- `replication/rq2-HiL/LIDAR_benchmark_paper_names.csv`
-- `replication/rq3-On-vehicle/FINAL_perturbations_trajectories_and_nonft_nominal.csv`
-- `replication/rq4-On-vehicle/FINAL_finetuned_and_nonFT_trajectories.csv`
-
+- `replication/generated_data/rq1-Model-level/CAMERA_results_paper_names.csv`
+- `replication/generated_data/q1-Model-level/LIDAR_results_paper_names.csv`
+- `replication/generated_data/rq2-HiL/CAMERA_benchmark_paper_names.csv`
+- `replication/generated_data/rq2-HiL/LIDAR_benchmark_paper_names.csv`
+- `replication/On-vehicle/rq3/generated_data/RQ3_CAMERA_trajectories_export_paper_names.csv`
+- `replication/On-vehicle/rq3/generated_data/RQ3_CAMERA_failures_paper_names.csv`
+- `replication/On-vehicle/rq3/generated_data/RQ3_LIDAR_trajectories_export_paper_names.csv`
+- `replication/On-vehicle/rq3/generated_data/RQ3_LIDAR_failures_paper_names.csv`
+- `replication/On-vehicle/rq4/generated_data/RQ4_trajectories_export.csv`
 These CSV files contain the raw data used to generate the charts and tables presented in the paper.

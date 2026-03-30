@@ -15,7 +15,7 @@ from perturbationdrive.perturbationdrive import ImagePerturbation
 
 # Ignore standard image-processing warnings
 warnings.filterwarnings("ignore")
-OUTPUT_CSV = "replication/rq2-HiL/image_benchmarks_actual_machine.csv"
+OUTPUT_CSV = "replication/rq2-HiL/generated_data/image_benchmarks_actual_machine.csv"
 os.makedirs(os.path.dirname(OUTPUT_CSV), exist_ok=True)
 class ImageBenchmarkNode:
     def __init__(self):

@@ -8,9 +8,9 @@ from scipy.spatial.distance import cdist
 # ==========================================
 #            CONFIGURATION
 # ==========================================
-BASELINE_DIR = "replication/rq1-Model-level/LIDAR_detections_output_nominal"
-PRED_ROOT = "replication/rq1-Model-level/LIDAR_detections_output_perturbed"
-OUTPUT_CSV = "replication/rq1-Model-level/awmini_results.csv"
+BASELINE_DIR = "replication/Model-level/generated_data/LIDAR_detections_output_nominal"
+PRED_ROOT = "replication/Model-level/generated_data/LIDAR_detections_output_perturbed"
+OUTPUT_CSV = "replication/Model-level/generated_data/awmini_results.csv"
 MATCH_THRESHOLD = 2.0
 
 # ==========================================

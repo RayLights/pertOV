@@ -1,8 +1,8 @@
 import os
 import pandas as pd
 
-INPUT_CSV = "replication/rq1-Model-level/awmini_results.csv"
-OUTPUT_CSV = "replication/rq1-Model-level/LIDAR_results_paper_names.csv"
+INPUT_CSV = "replication/Model-level/generated_data/awmini_results.csv"
+OUTPUT_CSV = "replication/Model-level/generated_data/LIDAR_results_paper_names.csv"
 
 slug_map = {
     # A: Weather and Environment

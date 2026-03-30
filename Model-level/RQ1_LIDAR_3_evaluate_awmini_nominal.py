@@ -17,7 +17,7 @@ except ImportError:
 # 1. CONFIGURATION
 # ==========================================
 PERTURBED_ROOT = 'data/30th_extracted_frames/points_no_ground'
-OUTPUT_ROOT = 'replication/rq1-Model-level/LIDAR_detections_output_nominal'
+OUTPUT_ROOT = 'replication/Model-level/generated_data/LIDAR_detections_output_nominal'
 
 # Clustering settings
 CLUSTER_EPSILON = 0.6

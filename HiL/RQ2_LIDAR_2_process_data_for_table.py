@@ -1,7 +1,7 @@
 import pandas as pd
 
-INPUT_CSV = "replication/rq2-HiL/lidar_benchmarks_actual_machine.csv"
-OUTPUT_CSV = "replication/rq2-HiL/LIDAR_benchmark_paper_names.csv"
+INPUT_CSV = "replication/rq2-HiL/generated_data/lidar_benchmarks_actual_machine.csv"
+OUTPUT_CSV = "replication/rq2-HiL/generated_data/LIDAR_benchmark_paper_names.csv"
 
 # Verify / adjust this map to match your LiDAR taxonomy
 slug_map = {

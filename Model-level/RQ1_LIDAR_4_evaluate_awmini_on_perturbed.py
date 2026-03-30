@@ -16,8 +16,8 @@ except ImportError:
 # ==========================================
 # 1. CONFIGURATION
 # ==========================================
-PERTURBED_ROOT = 'replication/rq1-Model-level/LIDAR_perturbed_data'
-OUTPUT_ROOT = 'replication/rq1-Model-level/LIDAR_detections_output_perturbed'
+PERTURBED_ROOT = 'replication/Model-level/generated_data/LIDAR_perturbed_data'
+OUTPUT_ROOT = 'replication/Model-level/generated_data/LIDAR_detections_output_perturbed'
 
 # Clustering settings
 CLUSTER_EPSILON = 0.6

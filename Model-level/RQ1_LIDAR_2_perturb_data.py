@@ -19,7 +19,7 @@ NO_GROUND_DIR = "data/30th_extracted_frames/points_no_ground"
 ODOM_DIR = "data/30th_extracted_frames/odom"
 BBOX_DIR = "data/30th_extracted_frames/bboxes"
 
-OUTPUT_ROOT = "replication/rq1-Model-level/LIDAR_perturbed_data"
+OUTPUT_ROOT = "replication/Model-level/generated_data/LIDAR_perturbed_data"
 MAX_WORKERS = 4
 
 # Split the perturbations. DANGEROUS ones use heavy C++ physics and must be run sequentially.
