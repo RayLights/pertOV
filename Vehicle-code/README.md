@@ -117,4 +117,4 @@ and yyy is your machine ip
 "$HOME/Docker_containers/Run_docker_dave2"
 ```
 
-now use python x.py to start the dave2 and perturbation nodes
+now use python to start the dave2 and perturbation nodes
