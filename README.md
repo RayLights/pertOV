@@ -20,7 +20,7 @@ Modern autonomous driving systems must remain robust under adverse and rare cond
 * **ROS 1 Native:** Fully integrated with ROS Noetic, utilizing standard topics and `ros_numpy` for seamless data conversion and message handling.
 * **Real-Time Vehicle Perturbations:** Apply dynamic visual and physical perturbations directly to the vehicle's sensor streams (e.g., cameras, LiDAR sensors) on the fly.
 * **Robustness Testing:** Systematically evaluate how well your driving algorithms handle edge cases, adverse weather, and sensor degradation.
-* **Clean Architecture:** Uses the core `PerturbationDrive` repository as a Git submodule, ensuring your project stays up-to-date with upstream changes without cluttering your own codebase.
+
 
 ## Installation & Setup
 
@@ -38,7 +38,7 @@ Because this project relies on ROS 1, it must be run on a Linux machine.
   sudo apt install ros-noetic-ros-numpy
   sudo apt install ros-noetic-jsk-recognition-msgs
   ```
-*Alternatively, clone the [ros_numpy](https://github.com/eric-wieser/ros_numpy) repo and place it next to the nodes.*
+*Alternatively, clone the [ros_numpy](https://github.com/eric-wieser/ros_numpy) repo and place it next to the nodes. Path adjustments are then necessary.*
 
 ### 1. Extract the Repository
 
@@ -76,12 +76,12 @@ micromamba activate lidar_env
 pip install -r LiDAR_requirements.txt
 ```
 
-### 4. Install PerturbationDrive (Submodule)
+### 4. Install PerturbationDrive 
 
-To ensure the PerturbationDrive library is correctly linked to your Python environment, install it locally from the submodule folder:
+To ensure the PerturbationDrive library is correctly linked to your Python environment, install it locally from the folder:
 
 ```bash
-# Navigate into the submodule and install it in editable mode
+# Navigate into the folder and install it in editable mode
 cd perturbation-drive
 pip install -e .
 cd ..
