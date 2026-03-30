@@ -2,24 +2,32 @@
 
 ## About This Repository
 
-This repository contains the **replication package** for the paper *Real-World Perturbation Testing of Autonomous Driving Systems*. It provides the ROS 1 Noetic integration needed to deploy perturbation-based testing in a real autonomous driving stack, reproducing the paper’s on-vehicle and ROS-based experimentation workflow.
+This repository contains the replication package for the paper *Real-World Perturbation Testing of Autonomous Driving Systems*. It provides the ROS 1 Noetic integration required to reproduce the paper’s perturbation-based testing workflow across model-level, hardware-in-the-loop (HiL), and vehicle-in-the-loop (ViL) evaluation.
 
-Built on top of `PerturbationDrive`, this project extends the original image-based framework with **ROS-native execution**, **real-time sensor perturbation injection**, and support for **on-vehicle robustness testing**. In particular, it enables perturbations to be applied directly to live or replayed camera and LiDAR streams inside a ROS 1 ecosystem, without requiring changes to the autonomous driving system under test.
+Built on top of `PerturbationDrive`, PertOV extends the original image-based framework with ROS-native execution, real-time perturbation injection, and support for both camera and LiDAR streams. It enables perturbations to be applied directly to recorded or live sensor data within a ROS 1 ecosystem, without requiring modifications to the autonomous driving system under test.
 
-The package was developed to support replication of the paper’s experimental pipeline across three complementary testing modalities:
+More specifically, the repository supports replication of the paper’s three testing modalities:
 
-- **Model-level testing**, where perturbations are applied offline to recorded sensor data
-- **Hardware-in-the-loop (HiL) testing**, where ROS messages are replayed through the onboard compute stack
-- **Vehicle-in-the-loop (ViL) testing**, where perturbations are injected online during real-world closed-loop driving on a physical vehicle 
+- **Model-level testing:** perturbations are applied offline to recorded sensor data
+- **Hardware-in-the-loop (HiL) testing:** recorded ROS messages are replayed through the onboard compute stack to measure runtime feasibility
+- **Vehicle-in-the-loop (ViL) testing:** perturbations are injected online during closed-loop driving on a physical vehicle
 
 ## Purpose
 
-Modern autonomous driving systems must remain robust under adverse and rare conditions, but such scenarios are difficult to capture systematically in real-world datasets. This replication package enables controlled perturbation-based robustness evaluation by bringing the perturbation pipeline into ROS, allowing researchers to reproduce and extend the paper’s real-world testing setup for camera- and LiDAR-based systems.
+Autonomous driving systems must remain robust under rare and adverse conditions, but such scenarios are difficult to capture systematically in real-world datasets. PertOV brings perturbation-based robustness testing into ROS, enabling controlled evaluation of camera- and LiDAR-based driving systems under realistic deployment conditions.
 
-### Key Features
-* **ROS 1 Native:** Fully integrated with ROS Noetic, utilizing standard topics and `ros_numpy` for seamless data conversion and message handling.
-* **Real-Time Vehicle Perturbations:** Apply dynamic visual and physical perturbations directly to the vehicle's sensor streams (e.g., cameras, LiDAR sensors) on the fly.
-* **Robustness Testing:** Systematically evaluate how well your driving algorithms handle edge cases, adverse weather, and sensor degradation.
+## Key Features
+
+- **ROS 1 Noetic integration:** native ROS nodes for subscribing to sensor topics, applying perturbations, and republishing modified messages
+- **Camera and LiDAR support:** unified execution of perturbations across both sensing modalities
+- **Real-time perturbation injection:** online application of perturbations to live or replayed sensor streams
+- **Cross-level evaluation:** support for model-level, HiL, and real-world ViL testing
+- **Replication-ready artifact:** includes the framework, both ADS implementations, evaluation scripts, datasets, and Docker containers
+
+
+## Dataset
+
+The complete dataset used in the study exceeds **600 GB**. During the review process, we provide the portions required to reproduce the model-level and HiL experiments (RQ1 and RQ2). For the on-vehicle experiments (RQ3 and RQ4), we currently provide the processed outputs, while the full raw dataset will be released after publication.
 
 
 ## Installation & Setup
@@ -190,13 +198,13 @@ python Model-level/RQ1_LIDAR_1_extract_data_from_bag.py
 python Model-level/RQ1_LIDAR_2_perturb_data.py
 ```
 
-3. Execute LiDAR Dave2 predictions on nominal pointclouds:
+3. Execute LiDAR AWMini predictions on nominal pointclouds:
 
 ```bash
 python Model-level/RQ1_LIDAR_3_evaluate_awmini_nominal.py
 ```
 
-4. Execute LiDAR Dave2 predictions on perturbed pointclouds:
+4. Execute LiDAR AWMini predictions on perturbed pointclouds:
 
 ```bash
 python Model-level/RQ1_LIDAR_4_evaluate_awmini_on_perturbed.py
@@ -234,10 +242,8 @@ python HiL/RQ2_LIDAR_2_process_data_for_table.py
 
 ### RQ3 On-Vehicle Testing & Trajectory Analysis
 
-To replicate these experiments it is required to execute the perturbations on a ROS enabled vehicle and record the data using rosbag record.
+Replicating these experiments requires a ROS-enabled vehicle capable of running the perturbation nodes and recording the resulting data with `rosbag record`.
 Please refer to the Vehicle-code folder for further details.
-
-The complete set of experiments data is available for download in the data folder.
 
 1. To process the ROS bags from the full system on-vehicle tests and extract the trajectories run:
 
@@ -289,8 +295,6 @@ python On-vehicle/rq3/RQ3_qualitative_results.py
 ```
 
 ### RQ4 Fine-tuning
-
-The complete set of experiments data is available for download in the data folder.
 
 1. To process the BAGs data please run:
 
