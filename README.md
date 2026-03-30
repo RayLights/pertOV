@@ -246,9 +246,10 @@ python On-vehicle/rq4/RQ4_map_plotting.py
 ###  Results & Outputs
 Running the scripts above will generate the final result CSVs under the `replication/` directory:
 
-- `replication/rq1-Model-level/dave2_perturbations.csv`
-- `replication/rq2-HiL/image_benchmarks_actual_machine.csv`
-- `replication/rq2-HiL/lidar_benchmarks_actual_machine.csv`
+- `replication/rq1-Model-level/CAMERA_results_paper_names.csv`
+- `replication/rq1-Model-level/LIDAR_results_paper_names.csv`
+- `replication/rq2-HiL/CAMERA_benchmark_paper_names.csv`
+- `replication/rq2-HiL/LIDAR_benchmark_paper_names.csv`
 - `replication/rq3-On-vehicle/FINAL_perturbations_trajectories_and_nonft_nominal.csv`
 - `replication/rq4-On-vehicle/FINAL_finetuned_and_nonFT_trajectories.csv`
 
