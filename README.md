@@ -27,7 +27,7 @@ Autonomous driving systems must remain robust under rare and adverse conditions,
 
 ## Dataset
 
-The complete dataset used in the study exceeds **600 GB**. During the review process, we provide the portions required to reproduce the model-level and HiL experiments (RQ1 and RQ2). For the on-vehicle experiments (RQ3 and RQ4), we provide only the processed data, since the raw recordings were collected on a public street and cannot be fully shared. To ensure transparency and reproducibility, we also release the code used to process these data and generate the reported results. The full raw dataset will be released only where legally and ethically possible after publication.
+The complete dataset used in the study exceeds **600 GB**. We provide the portions required to reproduce the model-level experiments (RQ1) with anonimyzation. For the on-vehicle experiments (RQ3 and RQ4), we provide only the processed data, since the raw recordings were collected on a public street and cannot be fully shared. To ensure transparency and reproducibility, we also release the code used to process these data and generate the reported results. The full raw dataset will be released only where legally and ethically possible upon request.
 
 
 ## Installation & Setup
@@ -51,11 +51,6 @@ Because this project relies on ROS 1, it must be run on a Linux machine.
 ### 1. Extract the Repository
 
 Extract the provided .zip file for this submission and navigate into the root directory:
-
-```bash
-unzip ASE2026-F55D.zip
-cd ASE2026-F55D
-```
 
 ### 2. Create the Virtual Environment
 
