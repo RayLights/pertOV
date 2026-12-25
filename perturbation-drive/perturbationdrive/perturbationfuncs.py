@@ -888,7 +888,7 @@ def posterize_filter(scale, image):
     # Posterize the image
     indices = np.arange(0, 256)
     divider = np.linspace(0, 255, scale + 1)[1]
-    quantiz = np.int0(np.linspace(0, 255, scale))
+    quantiz = np.intp(np.linspace(0, 255, scale))
     color_levels = (indices / divider).astype(int) * (255 // (scale - 1))
     color_levels = np.clip(color_levels, 0, 255).astype(int)
 
@@ -3714,9 +3714,10 @@ def spatial_alignment_noise(severity, ori_pose):
     cr = [0.002, 0.004, 0.006, 0.008, 0.010][severity]*2
     r_noise = np.random.normal(size=(3, 3)) * cr
     t_noise = np.random.normal(size=(3)) * ct
-    ori_pose[:3, :3] += r_noise
-    ori_pose[:3, 3] += t_noise
-    return ori_pose
+    noise_pose = np.array(ori_pose, copy=True)
+    noise_pose[:3, :3] += r_noise
+    noise_pose[:3, 3] += t_noise
+    return noise_pose
 
 
 '''

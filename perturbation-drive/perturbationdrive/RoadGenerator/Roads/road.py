@@ -32,17 +32,17 @@ class Road(ABC):
 
     @abstractmethod
     def get_concrete_representation(self, to_plot: bool = False) -> List[Tuple4F]:
-        raise NotImplemented("Not implemented")
+        raise NotImplementedError("Not implemented")
 
     @abstractmethod
     def get_inverse_concrete_representation(
         self, to_plot: bool = False
     ) -> List[Tuple4F]:
-        raise NotImplemented("Not implemented")
+        raise NotImplementedError("Not implemented")
 
     @abstractmethod
     def serialize_concrete_representation(self, cr: List[Tuple4F]) -> str:
-        raise NotImplemented("Not implemented")
+        raise NotImplementedError("Not implemented")
 
     @staticmethod
     def get_road_points_from_concrete(cr: List[Tuple4F]) -> List[Point]:

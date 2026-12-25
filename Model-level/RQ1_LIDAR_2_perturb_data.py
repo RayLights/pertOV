@@ -84,7 +84,7 @@ def generate_single_frame(pert_name, intensity, frame_filename, data, save_path)
 
         # IMPORTANT:
         # Use ONLY the no-ground points as input for perturbation.
-        #points_np = data['points_no_ground'].copy()
+        points_np = data['points_no_ground'].copy()
 
         # SPECIAL CASE: simulate_snow
         # Also run it only on the no-ground cloud.

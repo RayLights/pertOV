@@ -41,12 +41,6 @@ def load_image(image_file):
     return image
 
 
-def generator_loss(generated):
-    return tf.keras.losses.BinaryCrossentropy(
-        from_logits=True, reduction=tf.keras.losses.Reduction.NONE
-    )(tf.ones_like(generated), generated)
-
-
 def identity_loss(real_image, same_image, LAMBDA):
     loss = tf.reduce_mean(tf.abs(real_image - same_image))
     return LAMBDA * 0.5 * loss

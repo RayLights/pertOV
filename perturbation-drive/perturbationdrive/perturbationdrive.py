@@ -120,8 +120,6 @@ class PerturbationDrive:
                         image, function_str, intensity
                     )
                     perturbed_image_actions = self.ads.action(perturbed_image)
-                    steering = f"{perturbed_image_actions[0][0]}"
-                    throttle = f"{perturbed_image_actions[0][1]}"
 
                     # store the result
                     results.append(
@@ -132,8 +130,8 @@ class PerturbationDrive:
                             perturbation_scale=intensity,
                             ground_truth_actions=[steering, throttle],
                             perturbed_image_actions=[
-                                steering,
-                                throttle,
+                                f"{perturbed_image_actions[0][0]}",
+                                f"{perturbed_image_actions[0][1]}",
                             ],
                             normal_image_actions=[
                                 f"{normal_image_actions[0][0]}",

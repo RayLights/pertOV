@@ -159,6 +159,9 @@ class LidarPerturbation:
             )
 
         func = self._func_map[perturbation_name]
+        # Several functions write into the array they get. For spatial_alignment_noise this
+        # changed the caller's original pose, and the difference to the noisy pose was always zero.
+        point_cloud = np.array(point_cloud, copy=True)
         
         # Prepare arguments
         bound_kwargs = dict(kwargs)

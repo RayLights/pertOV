@@ -5,3 +5,6 @@ data/30th_extracted_frames
 data/dataset_sampled
 *.h5
 *.pth
+
+__pycache__/
+*.pyc

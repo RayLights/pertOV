@@ -67,7 +67,6 @@ from .perturbationfuncs import (
     static_sun_filter,
     static_rain_filter,
     static_snow_filter,
-    static_smoke_filter,
     static_object_overlay,
     procedural_rain_dynamic,
     procedural_rain_static,
@@ -180,6 +179,9 @@ class ImagePerturbation:
         """
         if perturbation_name == "":
             return cv2.resize(image, (self.width, self.height))
+        # Some perturbations draw into the image they get. Work on a copy, so that the
+        # caller's image stays clean and perturbations do not add up over several calls.
+        image = image.copy()
         # continue with the main logic
         func = FUNCTION_MAPPING[perturbation_name]
         iterator_name = ITERATOR_MAPPING.get(func, "")
@@ -719,7 +721,6 @@ FUNCTION_MAPPING = {
     "udnie": ImagePerturbation.udnie_styling,
     "the_wave": ImagePerturbation.the_wave_styling,
     "starry_night": ImagePerturbation.starry_night_styling,
-    "la_muse": ImagePerturbation.la_muse_styling,
     "composition_vii": ImagePerturbation.composition_vii_styling,
     "sim2real": ImagePerturbation.sim2real,
     "sim2sim": ImagePerturbation.sim2sim,

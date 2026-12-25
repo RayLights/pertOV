@@ -63,7 +63,6 @@ from .perturbationfuncs import (
     static_sun_filter,
     static_rain_filter,
     static_snow_filter,
-    static_smoke_filter,
     static_object_overlay,
 )
 

@@ -109,7 +109,7 @@ def download_file(url, target_path):
         if p.parent:
             p.parent.mkdir(parents=True, exist_ok=True)
         local = p
-    with requests.get(url, stream=True) as r:
+    with requests.get(url, stream=True, timeout=60) as r:
         r.raise_for_status()
         with local.open("wb") as f:
             for chunk in r.iter_content(chunk_size=8192):
